@@ -22,7 +22,20 @@ export function traduzir(c) {
         texto: "[imagem]",
         anexo: { tipo: "imagem", url: d.url || null },
       };
-
+    
+    case "image_with_text": {
+      const texto = d.text || d.caption || d.message || "";
+      const url = d.url || d.image_url || d.image?.url || null;
+    
+      return {
+        ...base,
+        texto: texto || "[imagem com texto]",
+        anexo: url
+          ? { tipo: "imagem", url }
+          : null,
+        cru: d,
+      };
+    }    
     case "sticker":
       return { ...base, texto: "[figurinha]", anexo: null };
 
