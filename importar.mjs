@@ -5,13 +5,18 @@ export async function enviarParaKommo(m) {
 
   let mensagem;
 
-  if (m.anexo?.tipo === "imagem" && m.anexo?.url) {
-    mensagem = {
-      type: "picture",
-      media: m.anexo.url,
-      file_name: "imagem-shopee.jpg",
-    };
-  }
+  
+if (m.anexo?.tipo === "imagem" && m.anexo?.url) {
+  mensagem = {
+    type: "picture",
+    media: m.anexo.url,
+    file_name: "imagem-shopee.jpg",
+    text: m.texto && m.texto !== "[imagem]"
+      ? m.texto
+      : "",
+  };
+}
+
 
   else {
     const texto = m.anexo
