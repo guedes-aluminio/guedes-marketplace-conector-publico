@@ -6,11 +6,7 @@ const ARQUIVO = arquivo("dados.json");
 function ler() {
   try {
     const d = JSON.parse(fs.readFileSync(ARQUIVO, "utf8"));
-
-    /*
-     * Arquivos antigos podem nao ter o campo "anexos" ainda.
-     * Garante que ele sempre exista, sem quebrar o que ja tinha.
-     */
+    
     if (!d.anexos) {
       d.anexos = {};
     }
@@ -54,12 +50,6 @@ export function resumo() {
   };
 }
 
-/*
- * Controle de anexos conhecidos, para a rota /meli/anexo/:id
- * so servir arquivos que o sistema realmente processou numa
- * mensagem de verdade, e nao virar um "proxy aberto" para
- * qualquer nome de arquivo do Mercado Livre.
- */
 export function registrarAnexoConhecido(nomeArquivo, origem) {
   const d = ler();
 
