@@ -1,9 +1,3 @@
-/*
- * Traduz os dados de uma pergunta do Magalu (retorno de
- * GET /v0/questions/{id}, mesmo formato do campo "data"
- * que vem no webhook ps-chat-notification) para o formato
- * interno usado no resto do projeto.
- */
 export function traduzirPerguntaMagalu(dados) {
   const q = dados?.question || {};
   const a = dados?.answer || null;
@@ -23,14 +17,6 @@ export function traduzirPerguntaMagalu(dados) {
   };
 }
 
-/*
- * Traduz uma mensagem de chat (POS-VENDA) do Magalu.
- *
- * "mensagem" e o objeto Message (retorno de buscar mensagem
- * por conversa/id). "conversa" e o objeto Conversation
- * (opcional, usado so para pegar o display_name como
- * identificacao amigavel, tipo "Venda X" no Mercado Livre).
- */
 export function traduzirMensagemMagalu(mensagem, conversa) {
   return {
     message_id: mensagem?.id || mensagem?.external_id || null,
@@ -45,12 +31,6 @@ export function traduzirMensagemMagalu(mensagem, conversa) {
   };
 }
 
-/*
- * Uma mensagem de chat pode ter sido enviada pelo proprio
- * vendedor (por exemplo, se alguem responder direto pelo
- * painel do Magalu, sem passar pelo Kommo). Usamos isso
- * para evitar processar/reenviar a propria mensagem.
- */
 export function ehMensagemDoCliente(mensagem) {
   return mensagem?.from_user?.type === "CUSTOMER";
 }
