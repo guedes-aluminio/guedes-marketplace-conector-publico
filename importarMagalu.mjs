@@ -1,17 +1,5 @@
 import { chamarKommoMagalu, cfgMagaluKommo } from "./kommoMagalu.mjs";
 
-/*
- * Envia uma pergunta de anuncio do Magalu para o canal
- * "Magalu Guedes" no Kommo.
- *
- * p e o objeto ja normalizado por traduzirPerguntaMagalu:
- * { message_id, item_id, item_titulo, remetente_id,
- *   remetente_nome, destinatario_id, quando, texto }
- *
- * cfgMagaluKommo.scope_id fica vazio ate o canal ser
- * registrado; enquanto isso a funcao so avisa no log
- * e nao faz a chamada.
- */
 export async function enviarPerguntaMagaluParaKommo(p) {
   if (!cfgMagaluKommo.scope_id) {
     console.log(
@@ -74,19 +62,6 @@ export async function enviarPerguntaMagaluParaKommo(p) {
   return r;
 }
 
-/*
- * Envia uma mensagem de CHAT/POS-VENDA do Magalu para o
- * canal "Magalu Guedes" no Kommo.
- *
- * p e o objeto ja normalizado por traduzirMensagemMagalu:
- * { message_id, conversation_id, item_titulo, remetente_id,
- *   remetente_nome, destinatario_id, quando, texto }
- *
- * O conversation_id que mandamos pro Kommo precisa ser o
- * mesmo para todas as mensagens da mesma conversa, senao
- * cada mensagem vira uma conversa nova. Usamos o
- * conversation_id do Magalu como base.
- */
 export async function enviarMensagemMagaluParaKommo(p) {
   if (!cfgMagaluKommo.scope_id) {
     console.log(
