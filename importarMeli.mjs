@@ -64,29 +64,6 @@ export async function enviarPerguntaParaKommo(p) {
   return r;
 }
 
-/*
- * Envia uma mensagem POS-VENDA do Mercado Livre para o
- * canal "Mercado Livre Guedes" no Kommo.
- *
- * p e o objeto ja normalizado por processarNotificacaoMeli:
- * { message_id, item_id, pack_id, remetente_id, destinatario_id,
- *   quando, texto, anexos }
- *
- * anexos e uma lista opcional de { url, nome_original, tipo },
- * onde tipo e o content-type do arquivo (ex: "application/pdf",
- * "image/png"). Cada anexo vira uma mensagem PROPRIA no Kommo,
- * do tipo "file" (ou "picture" se for imagem), para aparecer
- * como anexo de verdade no chat, nao so um link em texto.
- *
- * Diferente da pergunta, aqui o conversation_id NAO pode ser
- * por mensagem: precisa ser o mesmo para todas as mensagens
- * do mesmo pedido, senao cada mensagem vira uma conversa nova
- * no Kommo. Usamos o pack_id quando existir; se nao vier,
- * caimos para uma combinacao fixa de comprador+vendedor.
- *
- * AINDA NAO TEM VOLTA (Kommo -> Mercado Livre) escrita para
- * mensagens pos-venda, so para perguntas. Isso fica para depois.
- */
 export async function enviarMensagemParaKommo(p) {
   if (!cfgMeliKommo.scope_id) {
     console.log(
@@ -209,17 +186,6 @@ export async function enviarMensagemParaKommo(p) {
   return resultados;
 }
 
-/*
- * Envia uma mensagem de RECLAMACAO do Mercado Livre para o
- * canal "Mercado Livre Guedes" no Kommo.
- *
- * p e o objeto normalizado por processarReclamacaoMeli:
- * { message_id, claim_id, reason_id, tipo, remetente_id,
- *   destinatario_id, quando, texto }
- *
- * O conversation_id usa o claim_id, para manter todas as
- * mensagens da mesma reclamacao na mesma conversa no Kommo.
- */
 export async function enviarReclamacaoParaKommo(p) {
   if (!cfgMeliKommo.scope_id) {
     console.log(
