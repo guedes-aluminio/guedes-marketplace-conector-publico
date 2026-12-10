@@ -1,14 +1,5 @@
 import { chamar as chamarMeli } from "./meli.mjs";
 
-/*
- * Consulta reclamacoes reais da loja, para ver o formato
- * de dados de verdade antes de construir a integracao.
- *
- * Rodar pelo Shell do Render com:
- *
- *   node listarReclamacoesMeli.mjs
- */
-
 async function rodar() {
   console.log("--- Reclamacoes abertas (status=opened) ---");
 
