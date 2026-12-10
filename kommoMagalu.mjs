@@ -1,17 +1,5 @@
 import crypto from "node:crypto";
 
-/*
- * Credenciais do canal "Magalu Guedes" no Kommo.
- * Ainda NAO preenchidas: aguardando registrar o canal
- * com o suporte do Kommo, do mesmo jeito que foi feito
- * com Shopee Guedes e Mercado Livre Guedes.
- *
- * Quando chegar, criar no Render as variaveis:
- *   MAGALU_KOMMO_CHANNEL_ID
- *   MAGALU_KOMMO_CHANNEL_SECRET
- *   MAGALU_KOMMO_SCOPE_ID (preenchido so depois de rodar
- *     o script de conexao do canal)
- */
 export const cfgMagaluKommo = {
   channel_id: process.env.MAGALU_KOMMO_CHANNEL_ID || "",
   scope_id: process.env.MAGALU_KOMMO_SCOPE_ID || "",
@@ -79,11 +67,6 @@ export async function chamarKommoMagalu(metodo, caminho, dados) {
   };
 }
 
-/*
- * Validacao dos webhooks que o Kommo enviar para o canal
- * Magalu. Mesma regra descoberta na Shopee/Mercado Livre:
- * assinar o corpo SEM o \n final que o Kommo as vezes anexa.
- */
 export function webhookValidoMagalu(assinatura, corpoBruto) {
   if (!assinatura) {
     return false;
