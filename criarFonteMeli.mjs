@@ -1,13 +1,3 @@
-/*
- * Registra a "source" do Mercado Livre Guedes no Kommo,
- * usando a API v4 geral (OAuth), diferente da Chats API
- * que ja usamos para mensagens.
- *
- * Rodar pelo Shell do Render com:
- *
- *   node criarFonteKommo.mjs
- */
-
 const SUBDOMINIO = "guedesaluminio355";
 
 const LONG_LIVED_TOKEN =
