@@ -25,7 +25,6 @@ export function temTokens() {
   return Boolean(lerTokens()?.refresh_token);
 }
 
-/* Troca o codigo da autorizacao pelos tokens iniciais */
 export async function trocarCodigo(codigo) {
   const resp = await fetch(`${API}/oauth/token`, {
     method: "POST",
@@ -55,7 +54,6 @@ export async function trocarCodigo(codigo) {
   return d.user_id;
 }
 
-/* Renova o token quando esta perto de vencer */
 export async function token() {
   const t = lerTokens();
   if (!t) throw new Error("Mercado Livre ainda nao autorizado");
