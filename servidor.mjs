@@ -267,10 +267,6 @@ async function buscarContextoPackMeli(packId) {
 
     let order = orderJaCarregada || {};
 
-    /*
-     * O resultado de /orders/search normalmente ja traz
-     * order_items. Se nao trouxer, buscamos a order completa.
-     */
     if (
       !Array.isArray(order?.order_items) ||
       order.order_items.length === 0
@@ -334,11 +330,7 @@ async function buscarContextoPackMeli(packId) {
       "[meli] buscando contexto do pack:",
       packId
     );
-
-    /*
-     * CAMINHO 1:
-     * tenta resolver diretamente pelo recurso /packs
-     */
+    
     const packResp = await chamarMeli(
       `/packs/${encodeURIComponent(packId)}`
     );
@@ -383,25 +375,6 @@ async function buscarContextoPackMeli(packId) {
       );
     }
 
-    /*
-     * CAMINHO 2:
-     * fallback pelas orders do vendedor.
-     *
-     * Alguns IDs usados nas conversas de mensagens podem
-     * responder 404 no recurso /packs, mesmo existindo uma
-     * venda relacionada. Entao buscamos as orders mais recentes
-     * e comparamos o campo pack_id.
-     */
-
-    /*
- * CAMINHO 2:
- * Na mensageria do Mercado Livre, quando a venda nao possui
- * um pack_id real, o order_id pode ser usado no lugar dele
- * na rota /messages/packs/{id}.
- *
- * Portanto, antes de pesquisar centenas de orders,
- * tentamos o proprio ID da conversa como order_id.
- */
     console.log(
       "[meli] tentando id da conversa como order_id:",
       packId
@@ -756,16 +729,6 @@ async function processarNotificacaoMeli(corpo) {
       texto = d.text.plain;
     }
 
-    /*
-     * Mensagens pos-venda podem ter anexos (foto, PDF).
-     * O Mercado Livre nao da uma URL publica direto, entao
-     * usamos nosso proprio servidor como intermediario:
-     * /meli/anexo/{arquivo} busca o anexo com nosso token
-     * e serve numa URL publica que o Kommo consegue abrir.
-     *
-     * O campo certo, confirmado com dado real, e
-     * "message_attachments" (nao "attachments").
-     */
     let anexos = [];
 
     if (!ehPergunta && Array.isArray(d?.message_attachments) && d.message_attachments.length > 0) {
@@ -775,12 +738,6 @@ async function processarNotificacaoMeli(corpo) {
             ? anexo
             : anexo?.filename || anexo?.name || String(anexo);
 
-        /*
-         * So autoriza a rota /meli/anexo a servir arquivos que
-         * passaram por aqui de verdade, numa mensagem real que
-         * processamos. Evita que a rota vire um proxy aberto
-         * para qualquer nome de arquivo do Mercado Livre.
-         */
         registrarAnexoConhecido(nomeArquivo, `mensagem-${mensagemId}`);
 
         return {
@@ -1025,13 +982,6 @@ async function processarNotificacaoMeli(corpo) {
           anexos,
         });
 
-        /*
-         * Uma mensagem pos-venda pode virar mais de um envio ao
-         * Kommo (texto + anexos). Consideramos sucesso se PELO
-         * MENOS UM deles foi aceito, para nao reenviar de novo
-         * (e duplicar) a parte que ja deu certo. Se nada deu
-         * certo, nao registra, para poder reprocessar tudo.
-         */
         const teveSucesso =
           Array.isArray(rEnvios) &&
           rEnvios.some((r) => r?.status === 200);
@@ -1088,22 +1038,6 @@ async function processarNotificacaoMeli(corpo) {
 
 const reclamacaoEmAndamento = new Set();
 
-/*
- * Processa uma notificacao de RECLAMACAO do Mercado Livre.
- *
- * Diferente de pergunta/mensagem pos-venda, aqui buscamos a
- * lista INTEIRA de mensagens da reclamacao a cada notificacao,
- * porque o webhook so avisa "algo mudou", sem dizer o que.
- * Cada mensagem do comprador que ainda nao foi enviada ao
- * Kommo (controlado por dedupe) e enviada.
- *
- * NAO SABEMOS com 100% de certeza o nome exato do topico
- * usado pelo Mercado Livre para reclamacoes (a documentacao
- * nao mostra o JSON do webhook). Por isso o dispatcher em
- * processarNotificacaoMeli aceita qualquer topico que comece
- * com "claim". Se o nome real for diferente, o log
- * "[meli] topico ignorado: X" vai mostrar o valor certo.
- */
 async function processarReclamacaoMeli(j) {
   const recurso = String(j?.resource || j?.data?.id || j?.id || "").trim();
 
@@ -1163,11 +1097,7 @@ async function processarReclamacaoMeli(j) {
         ) || false,
     });
 
-    /*
-     * Verifica se ha prazo para responder sem afetar a
-     * reputacao da loja. So faz sentido consultar isso
-     * para reclamacoes ainda abertas.
-     */
+   
     let alertaPrazo = null;
 
     if (detalhe.status === "opened") {
@@ -2131,11 +2061,6 @@ async function processarNotificacaoMagalu(corpo) {
   }
 }
 
-/*
- * Processa a resposta do atendente no Kommo e devolve
- * pro Magalu (pergunta ou mensagem de chat, dependendo
- * do prefixo do conversation_id).
- */
 async function processarKommoMagalu(corpo, scopeId) {
   if (
     cfgMagaluKommo.scope_id &&
